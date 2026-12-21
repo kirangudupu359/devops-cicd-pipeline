@@ -1,0 +1,35 @@
+name: Unzip project
+on:
+  push:
+    paths:
+      - 'devops-cicd-pipeline.zip'
+      - '.github/workflows/unzip.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to repo root and clean up
+        run: |
+          set -e
+          if [ ! -f devops-cicd-pipeline.zip ]; then echo "zip not found"; exit 0; fi
+          mkdir -p /tmp/extract
+          unzip -o devops-cicd-pipeline.zip -d /tmp/extract
+          rm -rf /tmp/extract/__MACOSX /tmp/extract/.git
+          count=$(find /tmp/extract -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ] && [ -d "$(find /tmp/extract -mindepth 1 -maxdepth 1)" ]; then src=$(find /tmp/extract -mindepth 1 -maxdepth 1); else src=/tmp/extract; fi
+          rm -rf "$src/.git" "$src/__MACOSX"
+          cp -a "$src"/. .
+          rm -f devops-cicd-pipeline.zip .github/workflows/unzip.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Extract DevOps CI/CD project contents" || exit 0
+          git push
