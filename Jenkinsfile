@@ -1,6 +1,6 @@
 pipeline{
  agent any
- environment{ IMAGE="kirangudupu359/task-manager"; TAG="${BUILD_NUMBER}" }
+ environment{ IMAGE="kirangudupu/task-manager"; TAG="${BUILD_NUMBER}" }
  stages{
   stage("Checkout"){steps{checkout scm}}
   stage("Install"){steps{sh "python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt"}}

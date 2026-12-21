@@ -45,7 +45,7 @@ Install Jenkins + Docker + Trivy on EC2/local. Plugins: Git, Pipeline, SSH Agent
 Repo Settings → Webhooks → Add: Payload URL `http://JENKINS-IP:8080/github-webhook/`, Content type application/json, Just push event. Jenkins job: check "GitHub hook trigger".
 
 ## Docker Hub
-Create account + repository `kirangudupu359/task-manager`, create Access Token, store as Jenkins credential `dockerhub`.
+Create account + repository `kirangudupu/task-manager`, create Access Token, store as Jenkins credential `dockerhub`.
 
 ## AWS EC2 (low cost)
 t2.micro/t3.micro free-tier eligible, Ubuntu, security group allow 22 (your IP only), 5000, 8080 (Jenkins, your IP). Install docker: `sudo apt install -y docker.io && sudo usermod -aG docker ubuntu`. Stop instance when not demoing to save cost. No AWS keys in code — SSH key credential only.
