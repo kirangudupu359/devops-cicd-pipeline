@@ -1,0 +1,2 @@
+# Interview Q&A - see README section + study: Linux commands, Git branch/merge, Docker layers/cache, Jenkins agent, SSH keys, pytest fixtures, Flask routes, SQLite vs MySQL, monitoring (logs: docker logs taskapp), scaling (load balancer, ECS/Kubernetes next step - honest: learning).
+Honest answer: "This is my portfolio project to learn DevOps practically. I understand basics and built/tested it locally; AWS/Jenkins setup steps are documented and I can explain each stage."

@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    ports: ["5000:5000"]
+    volumes: ["taskdata:/app/data"]
+    environment: ["DATABASE_PATH=/app/data/tasks.db"]
+volumes:
+  taskdata:
